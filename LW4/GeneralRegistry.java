@@ -14,7 +14,7 @@ class GeneralRegistry {
 
     public void showAll() {
         if (students.isEmpty()) {
-            System.out.println("⚠ No students in registry.");
+            System.out.println("No students in registry.");
             return;
         }
         for (int i = 0; i < students.size(); i++) {
@@ -23,13 +23,47 @@ class GeneralRegistry {
         }
     }
 
-    public void saveStudentByIndex(int index, String filename) {
-        if (index < 0 || index >= students.size()) {
-            System.out.println("❌ Invalid index!");
-            return;
-        }
-        students.get(index).saveToTextFile(filename);
+   public void saveStudentByName(String name, String surname, String filename) {
+    Optional<Student> found = students.stream()
+            .filter(s -> s.name.equalsIgnoreCase(name) && s.surname.equalsIgnoreCase(surname))
+            .findFirst();
+
+    if (!found.isPresent()) {
+        System.out.println("❌ Student '" + name + " " + surname + "' not found!");
+        return;
     }
+
+    Student s = found.get();
+
+    try (PrintWriter writer = new PrintWriter(new FileWriter(filename))) {
+        writer.println("========================================");
+        writer.println("       STUDENT PROFILE");
+        writer.println("========================================");
+        writer.println("Name: " + s.name);
+        writer.println("Surname: " + s.surname);
+        writer.println("Father's Name: " + s.fatherName);
+        writer.println("Course: " + s.courseNumber);
+        writer.println("Group: " + s.groupNumber);
+        writer.println("----------------------------------------");
+
+        writer.println("Academic Performance:");
+        for (LocalRegistry.Session session : s.gradesInfo.allSessions) {
+            writer.println("  Session #" + session.sessionNumber + ":");
+            for (LocalRegistry.Session.Mark mark : session.marks) {
+                writer.printf("     %-20s -> %d%n", mark.subject, mark.evaluation);
+            }
+        }
+
+        writer.println("----------------------------------------");
+        writer.printf("Average mark: %.2f%n", s.getAverageMark());
+        writer.println("========================================");
+
+        System.out.println("Student '" + name + " " + surname + "' saved beautifully to file: " + filename);
+    } catch (IOException e) {
+        System.err.println("Error writing file: " + e.getMessage());
+    }
+}
+
 
     public void loadStudent(String filename) {
         Student s = Student.loadFromTextFile(filename);
@@ -115,5 +149,17 @@ class GeneralRegistry {
 
     public static Comparator<Student> BY_SURNAME = Comparator.comparing(s -> s.surname);
     public static Comparator<Student> BY_AVERAGE_DESC = (a, b) -> Double.compare(b.getAverageMark(), a.getAverageMark());
-    public static Comparator<Student> BY_COURSE = Comparator.comparingInt(s -> s.courseNumber);
+public static Comparator<Student> BY_COURSE =
+        Comparator.comparingInt((Student s) -> s.courseNumber)
+                .thenComparingInt(s -> s.groupNumber);
+public static Comparator<Student> BY_COURSE_DIFF = new Comparator<Student>(){
+    @Override 
+    public int compare(Student s1, Student s2)
+    {
+        if (s1.courseNumber != s2.courseNumber) {
+            return s1.courseNumber - s2.courseNumber;
+        }
+        return s1.groupNumber - s2.groupNumber;
+    }
+};
 }

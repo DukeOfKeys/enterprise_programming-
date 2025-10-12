@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.Objects;
 
 class Student {
     String name;
@@ -82,5 +83,20 @@ class Student {
             System.err.println("❌ Error reading file: " + e.getMessage());
             return null;
         }
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+        Student student = (Student) o;
+        return Objects.equals(name.toLowerCase(), student.name.toLowerCase()) &&
+               Objects.equals(surname.toLowerCase(), student.surname.toLowerCase()) &&
+               Objects.equals(fatherName.toLowerCase(), student.fatherName.toLowerCase());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name.toLowerCase(), surname.toLowerCase(), fatherName.toLowerCase());
     }
 }

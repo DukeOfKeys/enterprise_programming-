@@ -1,7 +1,10 @@
 import java.util.Scanner;
+import java.util.Set;
+
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
     private static final GeneralRegistry registry = new GeneralRegistry();
+    private static final StudentSetOperations setOps = new StudentSetOperations();
 
     public static Student inputStudent() {
         System.out.print("Enter name: ");
@@ -35,19 +38,68 @@ public class Main {
         return new Student(name, surname, fatherName, courseNumber, groupNumber, localRegistry);
     }
 
-  private static void showMenu() {
-    System.out.println("\n=== MENU ===");
-    System.out.println("1. Add new student");
-    System.out.println("2. Load student from file");
-    System.out.println("3. Save student to file");
-    System.out.println("4. Show all students");
-    System.out.println("5. Show students with average mark above threshold");
-    System.out.println("6. Sort students");
-    System.out.println("7. Exit");
-    System.out.println("8. Save ALL students");
-    System.out.println("9. Load ALL students");
-    System.out.print("Choose: ");
-}
+    private static void showMenu() {
+        System.out.println("\n=== MENU ===");
+        System.out.println("1. Add new student");
+        System.out.println("2. Load student from file");
+        System.out.println("3. Save student to file");
+        System.out.println("4. Show all students");
+        System.out.println("5. Show students with average mark above threshold");
+        System.out.println("6. Sort students");
+        System.out.println("7. Exit");
+        System.out.println("8. Save ALL students");
+        System.out.println("9. Load ALL students");
+        System.out.println("10. Student Set Operations (union, intersection, difference)");
+        System.out.print("Choose: ");
+    }
+
+    private static void handleSetOperations() {
+        System.out.print("Enter filename for Set A: ");
+        setOps.loadSetA(scanner.nextLine());
+        System.out.print("Enter filename for Set B: ");
+        setOps.loadSetB(scanner.nextLine());
+
+        boolean inSetMenu = true;
+        while (inSetMenu) {
+            System.out.println("\n--- Set Operations ---");
+            System.out.println("1. Union (A ∪ B)");
+            System.out.println("2. Intersection (A ∩ B)");
+            System.out.println("3. Difference (A - B)");
+            System.out.println("4. Difference (B - A)");
+            System.out.println("5. Back to main menu");
+            System.out.print("Choose: ");
+            String choice = scanner.nextLine();
+
+            Set<Student> result;
+            switch (choice) {
+                case "1":
+                    result = setOps.union();
+                    System.out.println("=== Union of Set A and B ===");
+                    setOps.printStudents(result);
+                    break;
+                case "2":
+                    result = setOps.intersection();
+                    System.out.println("=== Intersection of Set A and B ===");
+                    setOps.printStudents(result);
+                    break;
+                case "3":
+                    result = setOps.differenceAminusB();
+                    System.out.println("=== Difference A - B ===");
+                    setOps.printStudents(result);
+                    break;
+                case "4":
+                    result = setOps.differenceBminusA();
+                    System.out.println("=== Difference B - A ===");
+                    setOps.printStudents(result);
+                    break;
+                case "5":
+                    inSetMenu = false;
+                    break;
+                default:
+                    System.out.println("❌ Invalid choice.");
+            }
+        }
+    }
 
     public static void main(String[] args) {
         boolean running = true;
@@ -67,10 +119,13 @@ public class Main {
                     break;
 
                 case "3":
-                    System.out.print("Enter index of student to save: ");
-                    int idx = Integer.parseInt(scanner.nextLine());
-                    System.out.print("Enter filename: ");
-                    registry.saveStudentByIndex(idx, scanner.nextLine());
+                    System.out.print("Enter Name and Surname: ");
+                    String name = scanner.next();
+                    String surname = scanner.next();
+                    scanner.nextLine(); // очистить остаток строки после next()
+                    System.out.print("Enter filename (e.g. student.txt): ");
+                    String filename = scanner.nextLine();
+                    registry.saveStudentByName(name, surname, filename);
                     break;
 
                 case "4":
@@ -109,18 +164,26 @@ public class Main {
                     running = false;
                     System.out.println("👋 Exiting program...");
                     break;
-                    case "8":
-    System.out.print("Enter filename to save all (e.g. students.txt): ");
-    registry.saveAll(scanner.nextLine());
-    break;
 
-case "9":
-    System.out.print("Enter filename to load all (e.g. students.txt): ");
-    registry.loadAll(scanner.nextLine());
-    break;
+                case "8":
+                    System.out.print("Enter filename to save all (e.g. students.txt): ");
+                    registry.saveAll(scanner.nextLine());
+                    break;
+
+                case "9":
+                    System.out.print("Enter filename to load all (e.g. students.txt): ");
+                    registry.loadAll(scanner.nextLine());
+                    break;
+
+                case "10":
+                    handleSetOperations();
+                    break;
+
                 default:
                     System.out.println("❌ Invalid choice.");
             }
+
+            if (running) showMenu();
         }
     }
 }
