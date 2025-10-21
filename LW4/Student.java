@@ -1,34 +1,66 @@
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.*;
 import java.util.Objects;
 
-class Student {
-    String name;
-    String surname;
-    String fatherName;
-    int courseNumber;
-    int groupNumber;
-    LocalRegistry gradesInfo;
+public class Student {
 
+    private String name;
+    private String surname;
+    private String fatherName;
+    private int courseNumber;
+    private int groupNumber;
+    private LocalRegistry gradesInfo;
+
+    // ✅ 1. Обязателен публичный пустой конструктор для Jackson
     public Student() {
         this.gradesInfo = new LocalRegistry();
     }
 
-    public Student(String name, String surname, String fatherName,
-                   int courseNumber, int groupNumber, LocalRegistry gradesInfo) {
+    // ✅ 2. Конструктор с аннотациями @JsonProperty (чтобы Jackson знал, как заполнять поля)
+    @JsonCreator
+    public Student(
+            @JsonProperty("name") String name,
+            @JsonProperty("surname") String surname,
+            @JsonProperty("fatherName") String fatherName,
+            @JsonProperty("courseNumber") int courseNumber,
+            @JsonProperty("groupNumber") int groupNumber,
+            @JsonProperty("gradesInfo") LocalRegistry gradesInfo) {
+
         this.name = name;
         this.surname = surname;
         this.fatherName = fatherName;
         this.courseNumber = courseNumber;
         this.groupNumber = groupNumber;
-        this.gradesInfo = gradesInfo;
+        this.gradesInfo = gradesInfo != null ? gradesInfo : new LocalRegistry();
     }
 
+    // ✅ 3. Геттеры и сеттеры (Jackson их использует)
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getSurname() { return surname; }
+    public void setSurname(String surname) { this.surname = surname; }
+
+    public String getFatherName() { return fatherName; }
+    public void setFatherName(String fatherName) { this.fatherName = fatherName; }
+
+    public int getCourseNumber() { return courseNumber; }
+    public void setCourseNumber(int courseNumber) { this.courseNumber = courseNumber; }
+
+    public int getGroupNumber() { return groupNumber; }
+    public void setGroupNumber(int groupNumber) { this.groupNumber = groupNumber; }
+
+    public LocalRegistry getGradesInfo() { return gradesInfo; }
+    public void setGradesInfo(LocalRegistry gradesInfo) { this.gradesInfo = gradesInfo; }
+
+    // ✅ 4. Остальной функционал без изменений
     @Override
     public String toString() {
-        return name + " " + surname + " (" + fatherName + ")\n" +
-               "Course: " + courseNumber + ", Group: " + groupNumber + "\n" +
-               gradesInfo.toString() +
-               String.format("Average mark: %.2f", getAverageMark());
+        return name + " " + surname + " (" + fatherName + ")\n"
+                + "Course: " + courseNumber + ", Group: " + groupNumber + "\n"
+                + gradesInfo.toString()
+                + String.format("Average mark: %.2f", getAverageMark());
     }
 
     public double getAverageMark() {
@@ -90,9 +122,9 @@ class Student {
         if (this == o) return true;
         if (!(o instanceof Student)) return false;
         Student student = (Student) o;
-        return Objects.equals(name.toLowerCase(), student.name.toLowerCase()) &&
-               Objects.equals(surname.toLowerCase(), student.surname.toLowerCase()) &&
-               Objects.equals(fatherName.toLowerCase(), student.fatherName.toLowerCase());
+        return Objects.equals(name.toLowerCase(), student.name.toLowerCase())
+                && Objects.equals(surname.toLowerCase(), student.surname.toLowerCase())
+                && Objects.equals(fatherName.toLowerCase(), student.fatherName.toLowerCase());
     }
 
     @Override

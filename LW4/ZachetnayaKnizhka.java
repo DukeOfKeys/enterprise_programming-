@@ -1,4 +1,3 @@
-package LW4;
 import java.util.*;
 
 public class ZachetnayaKnizhka {
