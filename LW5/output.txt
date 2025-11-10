@@ -1,0 +1,40 @@
+	The class String includes methods fo
+examining  individual  characters of the
+sequence,  for  comparing  strings,  for
+searching    strings,   for   extracting
+substrings, and for creating a copy of a
+with all characters translated to upperc
+or to lowercase. Case mapping is based o
+Unicode Standard version specified by th
+Character class. The Java language proid
+special support for the string concatena
+operator ( + ), and for conversion of ot
+objects to strings. String concatenation
+implemented through the StringBuilder(or
+StringBuffer) class and its append metho
+String conversions are implemented throu
+the method toString, defined by Object a
+inherited  by  all  classes in Java. For
+additional    information    on   string
+concatenation and conversion, see Goslin
+Joy,   and  Steele,  The  Java  Language
+Specification.Unless otherwise noted,ч a
+null argument to a constructor or method
+this class will cause a NullPointerExcep
+to be thrown.
+
+	A String represents a string in the
+format in which supplementary characters
+represented  by surrogate pairs (see the
+section
+
+	Unicode Character Representations in
+the Character class for more information
+Index values refer to char code units, s
+supplementary character uses two positio
+in a String. The String class provides
+
+	ethods for dealing with Unicode code
+points (i.e., characters), in addition t
+those for dealing with Unicode code unit
+(i.e., char values).
