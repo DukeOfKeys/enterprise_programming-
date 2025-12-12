@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Читатель - Каталог</title>
+    <style>
+        /* ... (СКОПИРУЙТЕ СТИЛИ ИЗ librarian_books.html) ... */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+        h1, h3 { color: #007bff; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+        .nav-links a { margin-right: 15px; text-decoration: none; color: #28a745; font-weight: bold; }
+        .nav-links a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        form { margin-bottom: 15px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background-color: #e9e9e9; }
+        input[type="text"], select, button { padding: 8px; margin-right: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #17a2b8; color: white; cursor: pointer; border: none; }
+        button:hover { background-color: #138496; }
+        .reset-link { color: #dc3545; text-decoration: none; font-weight: bold; margin-left: 10px;}
+    </style>
+</head>
+<body>
+<h1>Каталог книг</h1>
+<div class="nav-links">
+    <a href="/reader/profile">Мой профиль</a>
+    <a href="/logout">Выход</a>
+</div>
+<hr/>
+
+<h3>Поиск книг</h3>
+<form th:action="@{/reader/books}" method="get">
+    <select name="searchType">
+        <option value="author">Автор</option>
+        <option value="year">Год</option>
+        <option value="category">Категория</option>
+    </select>
+    <input type="text" name="query" placeholder="Поиск по значению..." th:value="${query}">
+    <button type="submit">Найти</button>
+    <a th:href="@{/reader/books}" class="reset-link">Сбросить поиск</a>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Год</th>
+        <th>Категория</th>
+        <th>Наличие</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.year}"></td>
+        <td th:text="${book.category}"></td>
+        <td th:text="${book.count}" th:style="${book.count le 0} ? 'color: red; font-weight: bold;' : ''"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<library>
+      
+  <book available="8" id="1" total="10">
+            
+    <title>Java Programming</title>
+            
+    <author>James Gosling</author>
+            
+    <year>2020</year>
+            
+    <price>49.99</price>
+            
+    <category>programming</category>
+        
+  </book>
+      
+  <book available="2" id="2" total="5">
+            
+    <title>Design Patterns</title>
+            
+    <author>Erich Gamma</author>
+            
+    <year>1994</year>
+            
+    <price>39.99</price>
+            
+    <category>computer-science</category>
+        
+  </book>
+      
+  <book available="7" id="3" total="7">
+            
+    <title>Effective Java</title>
+            
+    <author>Joshua Bloch</author>
+            
+    <year>2018</year>
+            
+    <price>45.5</price>
+            
+    <category>programming</category>
+        
+  </book>
+      
+  <book available="0" id="4" total="4">
+            
+    <title>Java Concurrency in Practice</title>
+            
+    <author>Joshua Bloch</author>
+            
+    <year>2006</year>
+            
+    <price>35.0</price>
+            
+    <category>programming</category>
+        
+  </book>
+      
+  <book available="9" id="5" total="12">
+            
+    <title>Clean Code</title>
+            
+    <author>Robert Martin</author>
+            
+    <year>2008</year>
+            
+    <price>40.0</price>
+            
+    <category>programming</category>
+        
+  </book>
+      
+  <book available="3" id="6" total="6">
+            
+    <title>Clean Architecture</title>
+            
+    <author>Robert Martin</author>
+            
+    <year>2017</year>
+            
+    <price>50.0</price>
+            
+    <category>programming</category>
+        
+  </book>
+      
+  <book available="5" id="7" total="20">
+            
+    <title>Harry Potter and the Philosopher's Stone</title>
+            
+    <author>J.K. Rowling</author>
+            
+    <year>1997</year>
+            
+    <price>20.0</price>
+            
+    <category>fantasy</category>
+        
+  </book>
+      
+  <book available="12" id="8" total="15">
+            
+    <title>Harry Potter and the Chamber of Secrets</title>
+            
+    <author>J.K. Rowling</author>
+            
+    <year>1998</year>
+            
+    <price>21.0</price>
+            
+    <category>fantasy</category>
+        
+  </book>
+      
+  <book available="1" id="9" total="10">
+            
+    <title>The Hobbit</title>
+            
+    <author>J.R.R. Tolkien</author>
+            
+    <year>1937</year>
+            
+    <price>15.99</price>
+            
+    <category>fantasy</category>
+        
+  </book>
+      
+  <book available="3" id="10" total="8">
+            
+    <title>The Lord of the Rings</title>
+            
+    <author>J.R.R. Tolkien</author>
+            
+    <year>1954</year>
+            
+    <price>50.0</price>
+            
+    <category>fantasy</category>
+        
+  </book>
+      
+  <book available="5" id="11" total="5">
+            
+    <title>It</title>
+            
+    <author>Stephen King</author>
+            
+    <year>1986</year>
+            
+    <price>25.0</price>
+            
+    <category>horror</category>
+        
+  </book>
+      
+  <book available="2" id="12" total="6">
+            
+    <title>The Shining</title>
+            
+    <author>Stephen King</author>
+            
+    <year>1977</year>
+            
+    <price>22.0</price>
+            
+    <category>horror</category>
+        
+  </book>
+      
+  <book available="9" id="13" total="10">
+            
+    <title>1984</title>
+            
+    <author>George Orwell</author>
+            
+    <year>1949</year>
+            
+    <price>12.0</price>
+            
+    <category>fiction</category>
+        
+  </book>
+      
+  <book available="6" id="14" total="8">
+            
+    <title>Animal Farm</title>
+            
+    <author>George Orwell</author>
+            
+    <year>1945</year>
+            
+    <price>10.0</price>
+            
+    <category>fiction</category>
+        
+  </book>
+      
+  <book available="1" id="15" total="3">
+            
+    <title>Introduction to Algorithms</title>
+            
+    <author>Thomas Cormen</author>
+            
+    <year>2009</year>
+            
+    <price>80.0</price>
+            
+    <category>education</category>
+        
+  </book>
+      
+  <book available="1000" id="3456" total="1000">
+            
+    <title>nice</title>
+            
+    <author>author</author>
+            
+    <year>2000</year>
+            
+    <price>1.0</price>
+            
+    <category>fun</category>
+        
+  </book>
+  
+</library>

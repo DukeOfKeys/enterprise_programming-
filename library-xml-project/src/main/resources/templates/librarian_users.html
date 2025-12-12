@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Библиотекарь - Читатели</title>
+    <style>
+        /* ... (СКОПИРУЙТЕ СТИЛИ ИЗ librarian_books.html) ... */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; color: #333; }
+        h1, h3 { color: #007bff; border-bottom: 2px solid #ccc; padding-bottom: 5px; }
+        .nav-links a { margin-right: 15px; text-decoration: none; color: #28a745; font-weight: bold; }
+        .nav-links a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        form { margin-bottom: 0; display: inline-block;}
+        input[type="number"], button { padding: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #ffc107; color: #333; cursor: pointer; border: none; }
+        button:hover { background-color: #e0a800; }
+        ul { list-style: square; padding-left: 20px; margin: 0; }
+    </style>
+</head>
+<body>
+<h1>Управление Читателями</h1>
+<div class="nav-links">
+    <a href="/librarian/books">Назад к книгам</a>
+    <a href="/logout">Выход</a>
+</div>
+<hr/>
+
+<table>
+    <thead>
+    <tr>
+        <th>Username</th>
+        <th>Роль</th>
+        <th>Выданные книги</th>
+        <th>Выдать книгу</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}" th:if="${user.role == 'ROLE_READER'}">
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.role}"></td>
+        <td>
+            <ul><li th:each="b : ${user.borrowedBooks}" th:text="${b}"></li></ul>
+        </td>
+        <td>
+            <form th:action="@{/librarian/issue}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <input type="hidden" name="username" th:value="${user.username}">
+                <input type="number" name="bookId" placeholder="ID Книги" required>
+                <button type="submit">Выдать</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
